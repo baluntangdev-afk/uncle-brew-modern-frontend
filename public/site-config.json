@@ -1,0 +1,92 @@
+{
+  "heroBadge": "Coffee · Choco · Milktea · Ice Cream",
+  "courtsCount": "3+",
+  "playersCount": "10K+",
+  "openingLabel": "2026",
+  "followersCount": "5K+",
+  "courtRate": "4 menu types",
+  "hoursLabel": "7AM-10PM daily",
+  "phoneDisplay": "0917 000 0000",
+  "courtsBlurb": "{courtsCount} branches across Cebu. Coffee, choco, milktea, and ice cream at Uncle Brew.",
+  "locations": [
+    {
+      "id": "main",
+      "name": "Uncle Brew Main Branch",
+      "detail": "Flagship cafe and community hub",
+      "status": "Open"
+    },
+    {
+      "id": "minglanilla",
+      "name": "Uncle Brew Minglanilla",
+      "detail": "Now open in south Cebu",
+      "status": "Open"
+    },
+    {
+      "id": "compostela",
+      "name": "Uncle Brew Compostela",
+      "detail": "New branch coming soon",
+      "status": "Coming Soon"
+    }
+  ],
+  "merchTitle": "Uncle Brew Merch",
+  "merchDescription": "Uncle Brew tumblers, shirts, and gift sets are coming soon. Join the list and we will notify you when drops go live.",
+  "merchBadge": "Coming Soon",
+  "merchItems": [
+    { "id": "tumblers", "name": "Tumblers", "detail": "", "status": "Coming Soon", "imageUrl": "" },
+    { "id": "shirts", "name": "Shirts", "detail": "", "status": "Coming Soon", "imageUrl": "" },
+    { "id": "gift", "name": "Gift Sets", "detail": "", "status": "Coming Soon", "imageUrl": "" },
+    { "id": "accessories", "name": "Accessories", "detail": "", "status": "Coming Soon", "imageUrl": "" }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "question": "Where can I find Uncle Brew in Cebu?",
+      "answer": "Uncle Brew has {courtsCount} branches across Cebu. Main branch and Minglanilla are open. Compostela is coming soon."
+    },
+    {
+      "id": "faq-2",
+      "question": "What does Uncle Brew serve?",
+      "answer": "Coffee, choco, milktea, and ice cream. Promos may vary by branch."
+    },
+    {
+      "id": "faq-3",
+      "question": "What are Uncle Brew's opening hours?",
+      "answer": "Uncle Brew is open {hoursLabel} at our flagship branch. Hours may vary by location."
+    },
+    {
+      "id": "faq-4",
+      "question": "How do I order from Uncle Brew?",
+      "answer": "Walk in, order on Grab or foodpanda, or call {phoneDisplay}."
+    },
+    {
+      "id": "faq-5",
+      "question": "Is there Uncle Brew in Minglanilla?",
+      "answer": "Yes. Uncle Brew Minglanilla is now open with the same full menu."
+    },
+    {
+      "id": "faq-6",
+      "question": "Does Uncle Brew sell merch?",
+      "answer": "Uncle Brew tumblers and merch are coming soon. Join the newsletter to get notified when drops go live."
+    }
+  ],
+  "blogPosts": [
+    {
+      "id": "blog-1",
+      "slug": "uncle-brew-minglanilla-now-open",
+      "title": "Uncle Brew Minglanilla is now open",
+      "excerpt": "Our Minglanilla branch is open. Coffee, choco, milktea, and ice cream.",
+      "body": "Uncle Brew Minglanilla is open now.\n\nVisit for Spanish Latte, Matcha, Pearl Milktea, and more.\n\n- [Minglanilla branch](/locations/minglanilla)\n- [All locations](/locations)",
+      "published": true,
+      "publishedAt": "2026-03-01"
+    },
+    {
+      "id": "blog-2",
+      "slug": "welcome-to-uncle-brew-cebu",
+      "title": "Welcome to Uncle Brew in Cebu",
+      "excerpt": "Coffee, choco, milktea, and ice cream across Cebu.",
+      "body": "Uncle Brew is your neighborhood drink spot in Cebu.\n\n## Menu\n\nCoffee, choco, milktea, and ice cream\n\n## Visit\n\n- [Home](/)\n- [Locations](/locations)",
+      "published": true,
+      "publishedAt": "2026-02-15"
+    }
+  ]
+}

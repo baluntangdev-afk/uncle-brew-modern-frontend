@@ -1,0 +1,56 @@
+[
+  {
+    "source": "/locations",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/locations/minglanilla",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/pickleball-courts-cebu",
+    "target": "/locations",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/pickleball-minglanilla",
+    "target": "/locations/minglanilla",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/pickleball-courts-minglanilla",
+    "target": "/locations/minglanilla",
+    "status": "301",
+    "condition": null
+  },
+  {
+    "source": "/admin",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/blog",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "/blog/<*>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  },
+  {
+    "source": "</^[^.]+$|\\.(?!(css|gif|ico|jpg|jpeg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|html|webmanifest|xml)$)([^.]+$)/>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  }
+]

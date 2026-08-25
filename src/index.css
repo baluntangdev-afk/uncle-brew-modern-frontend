@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+:root {
+  font-size: 16px;
+  --accent: #111111;
+  --accent-hover: #333333;
+  --accent-purple: #6d50a8;
+  --accent-purple-hover: #5a4290;
+  --accent-glow: rgba(17, 17, 17, 0.12);
+  --surface: #faf8f5;
+  --surface-alt: #f3ece3;
+  --surface-wood: #ebe2d6;
+  --card: #ffffff;
+  --text-primary: #111111;
+  --text-muted: #5c534a;
+  --text-subtle: #8a8076;
+  --border: rgba(17, 17, 17, 0.08);
+  --border-strong: rgba(17, 17, 17, 0.14);
+}
+
+body {
+  font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--text-primary);
+  background: var(--surface);
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+#root {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+h1 { font-weight: 900; }
+h2 { font-weight: 800; }
+h3 { font-weight: 700; }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-alt); }
+::-webkit-scrollbar-thumb { background: #c9bfb3; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { box-shadow: 0 0 20px 6px var(--accent-glow); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+.animate-fade-in-up  { animation: fadeInUp 0.7s ease forwards; }
+.animate-pulse-glow  { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-float       { animation: float 4s ease-in-out infinite; }
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+.text-gradient {
+  background: linear-gradient(135deg, #111 0%, #6d50a8 55%, #111 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-shimmer {
+  background: linear-gradient(90deg, #111 0%, #6d50a8 30%, #111 60%, #6d50a8 90%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 24px rgba(17, 17, 17, 0.06);
+}
+
+.border-glow {
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 32px rgba(17, 17, 17, 0.08);
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #111, transparent);
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center bg-[#111111] hover:bg-[#333333] text-white font-bold rounded-xl transition-all duration-300;
+}
+
+.btn-purple {
+  @apply inline-flex items-center justify-center bg-[#6d50a8] hover:bg-[#5a4290] text-white font-bold rounded-xl transition-all duration-300;
+}
+
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--text-muted); }
+.bg-surface { background: var(--surface); }
+.bg-surface-alt { background: var(--surface-alt); }
+
+*:focus-visible {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 3px;
+}
+
+.prose-ulrak a {
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+
+.prose-ulrak a:hover {
+  color: var(--accent);
+}
