@@ -1,12 +1,12 @@
-export type CourtStatus = "Open" | "Soft Opening" | "Coming Soon";
+export type BranchStatus = "Open" | "Soft Opening" | "Coming Soon";
 
 export type MerchStatus = "Available" | "Coming Soon" | "Sold Out";
 
-export type CourtLocation = {
+export type BranchLocation = {
   id: string;
   name: string;
   detail: string;
-  status: CourtStatus;
+  status: BranchStatus;
 };
 
 export type MerchItem = {
@@ -36,15 +36,15 @@ export type BlogPost = {
 
 export type SiteConfig = {
   heroBadge: string;
-  courtsCount: string;
-  playersCount: string;
+  branchesCount: string;
+  customersCount: string;
   openingLabel: string;
   followersCount: string;
-  courtRate: string;
+  menuLabel: string;
   hoursLabel: string;
   phoneDisplay: string;
-  courtsBlurb: string;
-  locations: CourtLocation[];
+  branchesBlurb: string;
+  locations: BranchLocation[];
   merchTitle: string;
   merchDescription: string;
   merchBadge: string;
@@ -53,21 +53,21 @@ export type SiteConfig = {
   blogPosts: BlogPost[];
 };
 
-export const COURT_STATUSES: CourtStatus[] = ["Open", "Soft Opening", "Coming Soon"];
+export const BRANCH_STATUSES: BranchStatus[] = ["Open", "Soft Opening", "Coming Soon"];
 
 export const MERCH_STATUSES: MerchStatus[] = ["Available", "Coming Soon", "Sold Out"];
 
 export const defaultSiteConfig: SiteConfig = {
   heroBadge: "Coffee · Choco · Milktea · Ice Cream",
-  courtsCount: "3+",
-  playersCount: "10K+",
+  branchesCount: "3+",
+  customersCount: "10K+",
   openingLabel: "2026",
   followersCount: "5K+",
-  courtRate: "4 menu types",
+  menuLabel: "4 menu types",
   hoursLabel: "7AM-10PM daily",
   phoneDisplay: "0917 000 0000",
-  courtsBlurb:
-    "{courtsCount} branches across Cebu. Coffee, choco, milktea, and ice cream at Uncle Brew.",
+  branchesBlurb:
+    "{branchesCount} branches across Cebu. Coffee, choco, milktea, and ice cream at Uncle Brew.",
   locations: [
     {
       id: "main",
@@ -104,7 +104,7 @@ export const defaultSiteConfig: SiteConfig = {
       id: "faq-1",
       question: "Where can I find Uncle Brew Coffee in Cebu?",
       answer:
-        "Uncle Brew has {courtsCount} branches across Cebu. Our main branch in Cebu City and Minglanilla are open. Compostela is coming soon.",
+        "Uncle Brew has {branchesCount} branches across Cebu. Our main branch in Cebu City and Minglanilla are open. Compostela is coming soon.",
     },
     {
       id: "faq-2",
@@ -196,13 +196,13 @@ export function slugify(input: string): string {
   return slug || "post";
 }
 
-export function statusDotClass(status: CourtStatus): string {
+export function statusDotClass(status: BranchStatus): string {
   if (status === "Open") return "bg-emerald-500";
   if (status === "Soft Opening") return "bg-[#f59e0b]";
   return "bg-sky-500";
 }
 
-export function statusBadgeClass(status: CourtStatus): string {
+export function statusBadgeClass(status: BranchStatus): string {
   if (status === "Open") return "bg-emerald-500/15 text-emerald-400";
   if (status === "Soft Opening") return "bg-[#f59e0b]/15 text-[#f59e0b]";
   return "bg-white/10 text-stone-500";
@@ -214,14 +214,14 @@ export function merchStatusBadgeClass(status: MerchStatus): string {
   return "bg-[#f59e0b]/10 text-[#f59e0b] border-[#f59e0b]/20";
 }
 
-/** Fill {courtsCount}, {courtRate}, {hoursLabel}, {phoneDisplay}, {playersCount}, {followersCount} */
+/** Fill {branchesCount}, {menuLabel}, {hoursLabel}, {phoneDisplay}, {customersCount}, {followersCount} */
 export function fillSiteTemplate(template: string, config: SiteConfig): string {
   return template
-    .replaceAll("{courtsCount}", config.courtsCount)
-    .replaceAll("{courtRate}", config.courtRate)
+    .replaceAll("{branchesCount}", config.branchesCount)
+    .replaceAll("{menuLabel}", config.menuLabel)
     .replaceAll("{hoursLabel}", config.hoursLabel)
     .replaceAll("{phoneDisplay}", config.phoneDisplay)
-    .replaceAll("{playersCount}", config.playersCount)
+    .replaceAll("{customersCount}", config.customersCount)
     .replaceAll("{followersCount}", config.followersCount);
 }
 
@@ -233,13 +233,19 @@ export function phoneTelHref(phoneDisplay: string): string {
 }
 
 export function normalizeSiteConfig(input: unknown): SiteConfig {
-  const raw = (input && typeof input === "object" ? input : {}) as Partial<SiteConfig>;
+  const rawObj = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
+  const raw = rawObj as Partial<SiteConfig> & {
+    courtsCount?: string;
+    courtsBlurb?: string;
+    courtRate?: string;
+    playersCount?: string;
+  };
   const locations = Array.isArray(raw.locations)
     ? raw.locations
         .map((loc, index) => {
-          const item = loc as Partial<CourtLocation>;
-          const status = COURT_STATUSES.includes(item.status as CourtStatus)
-            ? (item.status as CourtStatus)
+          const item = loc as Partial<BranchLocation>;
+          const status = BRANCH_STATUSES.includes(item.status as BranchStatus)
+            ? (item.status as BranchStatus)
             : "Coming Soon";
           return {
             id: item.id?.trim() || `loc-${index + 1}`,
@@ -305,14 +311,24 @@ export function normalizeSiteConfig(input: unknown): SiteConfig {
 
   return {
     heroBadge: raw.heroBadge?.trim() || defaultSiteConfig.heroBadge,
-    courtsCount: raw.courtsCount?.trim() || defaultSiteConfig.courtsCount,
-    playersCount: raw.playersCount?.trim() || defaultSiteConfig.playersCount,
+    branchesCount:
+      raw.branchesCount?.trim() ||
+      raw.courtsCount?.trim() ||
+      defaultSiteConfig.branchesCount,
+    customersCount:
+      raw.customersCount?.trim() ||
+      raw.playersCount?.trim() ||
+      defaultSiteConfig.customersCount,
     openingLabel: raw.openingLabel?.trim() || defaultSiteConfig.openingLabel,
     followersCount: raw.followersCount?.trim() || defaultSiteConfig.followersCount,
-    courtRate: raw.courtRate?.trim() || defaultSiteConfig.courtRate,
+    menuLabel:
+      raw.menuLabel?.trim() || raw.courtRate?.trim() || defaultSiteConfig.menuLabel,
     hoursLabel: raw.hoursLabel?.trim() || defaultSiteConfig.hoursLabel,
     phoneDisplay: raw.phoneDisplay?.trim() || defaultSiteConfig.phoneDisplay,
-    courtsBlurb: raw.courtsBlurb?.trim() || defaultSiteConfig.courtsBlurb,
+    branchesBlurb:
+      raw.branchesBlurb?.trim() ||
+      raw.courtsBlurb?.trim() ||
+      defaultSiteConfig.branchesBlurb,
     locations: locations.length ? locations : defaultSiteConfig.locations,
     merchTitle: raw.merchTitle?.trim() || defaultSiteConfig.merchTitle,
     merchDescription: raw.merchDescription?.trim() || defaultSiteConfig.merchDescription,

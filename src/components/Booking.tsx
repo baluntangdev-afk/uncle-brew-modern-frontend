@@ -39,12 +39,12 @@ export default function Booking() {
         </div>
 
         <div className="glass border-glow rounded-3xl p-5 sm:p-8 md:p-12 text-center">
-          <h3 className="text-2xl font-bold text-stone-900 mb-2">Delivery partners</h3>
-          <p className="text-stone-500 mb-8 max-w-md mx-auto leading-relaxed">
+          <h3 className="text-2xl font-bold text-stone-900 mb-3">How to order</h3>
+          <p className="text-stone-500 mb-4 max-w-md mx-auto leading-relaxed">
             Online orders are handled through Grab and foodpanda. Choose your nearest Uncle Brew branch in the app.
           </p>
 
-          <DeliveryLinks className="mb-6" />
+          <DeliveryLinks className="mb-6 justify-center" />
 
           <p className="text-xs text-stone-500">
             Prefer to visit? Check our{" "}

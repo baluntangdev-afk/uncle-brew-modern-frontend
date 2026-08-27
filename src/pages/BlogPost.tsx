@@ -106,13 +106,13 @@ export default function BlogPostPage({ slug }: Props) {
             </h1>
             {post.excerpt && <p className="text-lg text-stone-500 leading-relaxed">{post.excerpt}</p>}
           </header>
-          <div className="prose-ulrak">{renderBlogBody(post.body)}</div>
+          <div className="prose-uncle-brew">{renderBlogBody(post.body)}</div>
           <div className="mt-12 pt-8 border-t border-stone-200 flex flex-wrap gap-4 text-sm">
             <a href="/locations" className="text-[#6d50a8] font-semibold hover:underline">
-              Courts in Cebu
+              Locations in Cebu
             </a>
             <a href="/locations/minglanilla" className="text-[#6d50a8] font-semibold hover:underline">
-              Pickleball Minglanilla
+              Uncle Brew Minglanilla
             </a>
             <a href="/#faq" className="text-[#6d50a8] font-semibold hover:underline">
               FAQ

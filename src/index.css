@@ -133,11 +133,11 @@ h3 { font-weight: 700; }
   outline-offset: 3px;
 }
 
-.prose-ulrak a {
+.prose-uncle-brew a {
   color: var(--accent-purple);
   font-weight: 600;
 }
 
-.prose-ulrak a:hover {
+.prose-uncle-brew a:hover {
   color: var(--accent);
 }

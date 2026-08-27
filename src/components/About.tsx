@@ -4,7 +4,7 @@ import { useSiteConfig } from "../context/SiteConfigContext";
 export default function About() {
   const { config } = useSiteConfig();
   const facts = [
-    { label: "Branches", value: config.courtsCount },
+    { label: "Branches", value: config.branchesCount },
     { label: "Menu", value: "4 types" },
     { label: "Daily hours", value: config.hoursLabel.replace(/ daily$/i, "") },
     { label: "Hotline", value: config.phoneDisplay },
@@ -27,7 +27,7 @@ export default function About() {
           </h2>
           <p className="text-stone-500 text-base sm:text-lg leading-relaxed mb-4 max-w-3xl mx-auto">
             Uncle Brew serves coffee, choco, milktea, and ice cream across Cebu.
-            {fillSiteTemplate(" " + config.courtsBlurb, config)}
+            {fillSiteTemplate(" " + config.branchesBlurb, config)}
           </p>
           <p className="text-stone-500 text-base sm:text-lg leading-relaxed max-w-3xl mx-auto">
             Hours: {config.hoursLabel}. Order on Grab or foodpanda, or call{" "}

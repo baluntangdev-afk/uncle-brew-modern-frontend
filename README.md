@@ -1,42 +1,41 @@
-# Uncle Brew Modern Frontend
+# Uncle Brew Coffee
 
-Specialty coffee website for **Uncle Brew Coffee**, built with the same stack and visual style as [ULRAK](../ulrak-modern-frontend): dark theme, red accent, Montserrat, glass cards, Admin CMS, blog, and FAQ.
+Specialty coffee website for **Uncle Brew Coffee** (Cebu): Vite + React + Tailwind, Admin CMS, blog, FAQ, and branch pages.
 
-## Quick start
+## Local development
 
 ```bash
-cd uncle-brew-modern-frontend
 npm install
 npm run dev
 ```
 
-Dev server runs on **http://127.0.0.1:5174** (ULRAK uses 5173).
+Dev server: **http://127.0.0.1:5174**
 
-## Project structure
+## Key files
 
 | Path | Purpose |
 |------|---------|
-| `src/config/venueFacts.ts` | Brand, phone, social links, SEO location copy |
-| `src/config/siteConfig.ts` | Editable defaults (hero, branches, merch, FAQ, blog) |
-| `public/site-config.json` | Static fallback config |
-| `src/pages/Admin.tsx` | Content admin (same UX as ULRAK) |
-| `src/main.tsx` | Routes: `/`, `/locations`, `/locations/minglanilla`, `/blog`, `/admin` |
+| `src/config/venueFacts.ts` | Phone, address, Grab/foodpanda links, branch details |
+| `src/config/siteConfig.ts` | Default homepage/CMS content |
+| `public/site-config.json` | Seed content loaded by Admin |
+| `src/pages/Admin.tsx` | Content admin |
+| `public/assets/` | Logo, icon, menu photos |
 
-## Customize before launch
+## Before launch
 
-1. **Branding**: Replace `public/assets/uncle-brew-banner.png`, `banner.jpg`, `og-image.jpg` with real Uncle Brew photos.
-2. **Contact**: Update phone, address, Facebook, and Messenger URLs in `venueFacts.ts` and Admin.
-3. **Domain**: Search/replace `unclebrewcoffee.com` in `index.html`, `main.tsx`, `sitemap.xml`, `robots.txt` when your domain is ready.
-4. **API (optional)**: Point `VITE_API_URL` in `.env.production` to a separate App Runner instance so Uncle Brew site-config does not share ULRAK's backend.
+1. Replace photos in `public/assets/` if needed.
+2. Update phone, address, Facebook, Grab, and foodpanda URLs in `venueFacts.ts`.
+3. Set `VITE_WEB3FORMS_ACCESS_KEY` (and optional `VITE_API_URL`) in `.env.production`.
+4. Point `VITE_API_URL` to Uncle Brew’s own API if you use Admin/newsletter backends.
 
-## Build & deploy
+## Build / deploy
 
 ```bash
 npm run build
 ```
 
-Zip the `dist/` folder for AWS Amplify (same process as ULRAK). Use `public/amplify-redirects.json` for SPA rewrites.
+Zip `dist/` for AWS Amplify. SPA rewrites are in `public/amplify-redirects.json`.
 
-## Git branch
+## Repo
 
-This project lives on the **`uncle-brew`** branch alongside `ulrak-modern-frontend`.
+Standalone GitHub repository: [uncle-brew-modern-frontend](https://github.com/baluntangdev-afk/uncle-brew-modern-frontend).

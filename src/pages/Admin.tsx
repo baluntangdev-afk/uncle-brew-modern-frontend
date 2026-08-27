@@ -1,12 +1,12 @@
 import { FormEvent, useEffect, useState } from "react";
 import {
-  COURT_STATUSES,
+  BRANCH_STATUSES,
   MERCH_STATUSES,
   defaultSiteConfig,
   slugify,
   type BlogPost,
-  type CourtLocation,
-  type CourtStatus,
+  type BranchLocation,
+  type BranchStatus,
   type FaqItem,
   type MerchItem,
   type MerchStatus,
@@ -60,7 +60,7 @@ const ADMIN_NAV: { group: string; items: { id: AdminSection; label: string; hint
     group: "Website content",
     items: [
       { id: "hero", label: "Hero & stats", hint: "Badge, rates, hours, phone" },
-      { id: "locations", label: "Locations", hint: "Courts & open status" },
+      { id: "locations", label: "Locations", hint: "Branches & open status" },
       { id: "merch", label: "Merch", hint: "Gear section & images" },
       { id: "faq", label: "FAQ", hint: "Homepage questions" },
       { id: "blog", label: "Blog", hint: "Posts & publish" },
@@ -306,7 +306,7 @@ export default function AdminPage() {
     }
   }
 
-  function updateLocation(id: string, patch: Partial<CourtLocation>) {
+  function updateLocation(id: string, patch: Partial<BranchLocation>) {
     setDraft((prev) => ({
       ...prev,
       locations: prev.locations.map((loc) => (loc.id === id ? { ...loc, ...patch } : loc)),
@@ -323,7 +323,7 @@ export default function AdminPage() {
           id,
           name: "New location",
           detail: "",
-          status: "Coming Soon" as CourtStatus,
+          status: "Coming Soon" as BranchStatus,
         },
       ],
     }));
@@ -843,7 +843,7 @@ return (
                           <div>
                             <h2 className="text-lg font-bold">Hero & stats</h2>
                             <p className="text-xs text-stone-500 mt-1">
-                              Shown on the homepage, footer, contact, FAQ, and courts page.
+                              Shown on the homepage, footer, contact, FAQ, and locations page.
                             </p>
                           </div>
                           <button type="button" className={primaryBtn} onClick={() => setPopup({ type: "hero" })}>
@@ -853,11 +853,11 @@ return (
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
                           {[
                             ["Badge", draft.heroBadge],
-                            ["Courts", draft.courtsCount],
-                            ["Menu label", draft.courtRate],
+                            ["Branches", draft.branchesCount],
+                            ["Menu label", draft.menuLabel],
                             ["Hours", draft.hoursLabel],
                             ["Phone", draft.phoneDisplay],
-                            ["Players", draft.playersCount],
+                            ["Customers", draft.customersCount],
                           ].map(([label, value]) => (
                             <div key={label} className="rounded-xl border border-stone-200 bg-white/[0.03] p-3">
                               <div className="text-[10px] uppercase tracking-widest text-stone-500">{label}</div>
@@ -872,7 +872,7 @@ return (
                       <section className="glass border border-stone-200 rounded-2xl p-6 space-y-4">
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <h2 className="text-lg font-bold">Court locations</h2>
+                            <h2 className="text-lg font-bold">Branch locations</h2>
                             <p className="text-xs text-stone-500 mt-1">Add, edit, or remove locations in a popup.</p>
                           </div>
                           <button
@@ -1351,18 +1351,18 @@ return (
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="block space-y-1">
-                  <span className="text-xs text-stone-500">Courts count</span>
+                  <span className="text-xs text-stone-500">Branches count</span>
                   <input
-                    value={draft.courtsCount}
-                    onChange={(e) => setDraft({ ...draft, courtsCount: e.target.value })}
+                    value={draft.branchesCount}
+                    onChange={(e) => setDraft({ ...draft, branchesCount: e.target.value })}
                     className={fieldClass}
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs text-stone-500">Players count</span>
+                  <span className="text-xs text-stone-500">Customers count</span>
                   <input
-                    value={draft.playersCount}
-                    onChange={(e) => setDraft({ ...draft, playersCount: e.target.value })}
+                    value={draft.customersCount}
+                    onChange={(e) => setDraft({ ...draft, customersCount: e.target.value })}
                     className={fieldClass}
                   />
                 </label>
@@ -1383,10 +1383,10 @@ return (
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="text-xs text-stone-500">Court rate</span>
+                  <span className="text-xs text-stone-500">Menu label</span>
                   <input
-                    value={draft.courtRate}
-                    onChange={(e) => setDraft({ ...draft, courtRate: e.target.value })}
+                    value={draft.menuLabel}
+                    onChange={(e) => setDraft({ ...draft, menuLabel: e.target.value })}
                     className={fieldClass}
                   />
                 </label>
@@ -1408,10 +1408,10 @@ return (
                 />
               </label>
               <label className="block space-y-1">
-                <span className="text-xs text-stone-500">Courts blurb</span>
+                <span className="text-xs text-stone-500">Branches blurb</span>
                 <textarea
-                  value={draft.courtsBlurb}
-                  onChange={(e) => setDraft({ ...draft, courtsBlurb: e.target.value })}
+                  value={draft.branchesBlurb}
+                  onChange={(e) => setDraft({ ...draft, branchesBlurb: e.target.value })}
                   rows={3}
                   className={`${fieldClass} resize-y`}
                 />
@@ -1473,10 +1473,10 @@ return (
                     <span className="text-xs text-stone-500">Status</span>
                     <select
                       value={loc.status}
-                      onChange={(e) => updateLocation(loc.id, { status: e.target.value as CourtStatus })}
+                      onChange={(e) => updateLocation(loc.id, { status: e.target.value as BranchStatus })}
                       className={fieldClass}
                     >
-                      {COURT_STATUSES.map((s) => (
+                      {BRANCH_STATUSES.map((s) => (
                         <option key={s} value={s}>
                           {s}
                         </option>

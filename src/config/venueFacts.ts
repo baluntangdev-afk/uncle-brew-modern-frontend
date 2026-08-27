@@ -6,8 +6,8 @@ export const venueFacts = {
   addressLine: "Cebu City, Cebu, Philippines",
   addressShort: "Cebu City, Cebu",
   priceLabel: "Specialty drinks",
-  courtCount: 3,
-  courtType: "Specialty coffee branches across Cebu",
+  branchCount: 3,
+  branchType: "Specialty coffee branches across Cebu",
   hoursDisplay: "7:00 AM - 10:00 PM daily",
   hoursNote: "Open daily for dine-in, takeaway, and delivery",
   amenities: [
@@ -39,9 +39,9 @@ export const venueFacts = {
       city: "Cebu City",
       status: "Open",
       summary:
-        "Flagship Uncle Brew Coffee in Cebu City, part of {courtsCount} branches across Cebu. Coffee, choco, milktea, and ice cream. Open {hoursLabel} with dine-in, takeaway, and Wi-Fi.",
+        "Flagship Uncle Brew Coffee in Cebu City, part of {branchesCount} branches across Cebu. Coffee, choco, milktea, and ice cream. Open {hoursLabel} with dine-in, takeaway, and Wi-Fi.",
       details: [
-        "Part of {courtsCount} Uncle Brew branches across Cebu",
+        "Part of {branchesCount} Uncle Brew branches across Cebu",
         "Full menu: coffee, choco, milktea, ice cream",
         "Hours: {hoursLabel}",
         "Espresso, cold brew, and signature blends",

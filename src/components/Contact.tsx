@@ -320,7 +320,7 @@ export default function Contact() {
 										value={message}
 										onChange={(e) => setMessage(e.target.value)}
 										name="message"
-										placeholder="Tell us about courts, merch, events, or anything else..."
+										placeholder="Tell us about branches, merch, events, or anything else..."
 										rows={6}
 										className="px-4 py-3.5 rounded-xl bg-white/70 text-white placeholder-[#4b4b4b] border border-white/8 focus:outline-none focus:ring-2 focus:ring-[#a11a1a]/50 focus:border-[#111111]/50 transition-all resize-none"
 										required

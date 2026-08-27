@@ -1,13 +1,13 @@
 {
   "heroBadge": "Coffee · Choco · Milktea · Ice Cream",
-  "courtsCount": "3+",
-  "playersCount": "10K+",
+  "branchesCount": "3+",
+  "customersCount": "10K+",
   "openingLabel": "2026",
   "followersCount": "5K+",
-  "courtRate": "4 menu types",
+  "menuLabel": "4 menu types",
   "hoursLabel": "7AM-10PM daily",
   "phoneDisplay": "0917 000 0000",
-  "courtsBlurb": "{courtsCount} branches across Cebu. Coffee, choco, milktea, and ice cream at Uncle Brew.",
+  "branchesBlurb": "{branchesCount} branches across Cebu. Coffee, choco, milktea, and ice cream at Uncle Brew.",
   "locations": [
     {
       "id": "main",
@@ -41,7 +41,7 @@
     {
       "id": "faq-1",
       "question": "Where can I find Uncle Brew in Cebu?",
-      "answer": "Uncle Brew has {courtsCount} branches across Cebu. Main branch and Minglanilla are open. Compostela is coming soon."
+      "answer": "Uncle Brew has {branchesCount} branches across Cebu. Main branch and Minglanilla are open. Compostela is coming soon."
     },
     {
       "id": "faq-2",

@@ -47,7 +47,7 @@ export default function Footer() {
               {config.hoursLabel}
             </p>
           </div>
-          <DeliveryLinks size="sm" className="shrink-0" />
+          <DeliveryLinks size="sm" tone="dark" className="shrink-0" />
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export default function Footer() {
             />
             <p className="text-sm text-stone-500 leading-relaxed mb-5">
               {fillSiteTemplate(
-                "Cebu's specialty coffee. {courtsCount} branches across Cebu.",
+                "Cebu's specialty coffee. {branchesCount} branches across Cebu.",
                 config
               )}
             </p>

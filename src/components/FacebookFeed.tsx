@@ -117,7 +117,7 @@ function FallbackCard({ index }: { index: number }) {
       </div>
       <div className="p-5 flex flex-col flex-1 min-h-[190px]">
         <p className="text-sm text-stone-500 leading-relaxed line-clamp-4 min-h-[5.5rem]">
-          Latest courts, events, and community updates are on our Facebook page.
+          Latest drinks, branch news, and community updates are on our Facebook page.
         </p>
         <a
           href={FB_PAGE_URL}
@@ -144,8 +144,8 @@ export default function FacebookFeed() {
 
   const stats = [
     { value: followersLabel, label: "Followers" },
-    { value: config.courtsCount, label: "Branches" },
-    { value: config.playersCount, label: "Players" },
+    { value: config.branchesCount, label: "Branches" },
+    { value: config.customersCount, label: "Customers" },
   ];
 
   useEffect(() => {

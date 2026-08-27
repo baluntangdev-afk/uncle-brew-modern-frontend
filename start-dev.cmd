@@ -1,4 +1,4 @@
 @echo off
-cd /d D:\repos\BBHRegistrationAPI\ulrak-modern-frontend
-echo Starting ULRAK from D:\repos\...
+cd /d "%~dp0"
+echo Starting Uncle Brew from %cd%
 npm run dev

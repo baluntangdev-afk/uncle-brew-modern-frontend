@@ -70,20 +70,21 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative flex flex-col items-center justify-center min-h-[100svh] text-center px-4 pt-24 pb-12 sm:pb-16 overflow-hidden bg-[#faf8f5]">
+    <section className="relative flex flex-col items-center justify-center min-h-[100svh] text-center px-4 pt-24 pb-36 sm:pb-44 overflow-hidden bg-[#faf8f5]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(109,80,168,0.06)_0%,transparent_55%)] z-0" />
-      <div className="absolute inset-x-0 bottom-0 h-[34%] sm:h-[38%] z-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-x-0 bottom-0 h-[28%] sm:h-[32%] z-0 overflow-hidden pointer-events-none">
         <img
           src="/assets/drinks-lineup.jpg"
           alt=""
           aria-hidden
-          className="w-full h-full object-cover object-top"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+          style={{ objectPosition: "center center" }}
           loading="eager"
           fetchPriority="high"
-          width={1000}
-          height={277}
+          width={980}
+          height={240}
         />
-        <div className="absolute inset-x-0 top-0 h-24 sm:h-32 bg-gradient-to-b from-[#faf8f5] via-[#faf8f5]/90 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-12 sm:h-16 bg-gradient-to-b from-[#faf8f5]/90 to-transparent" />
       </div>
 
       <div className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center gap-4 sm:gap-5">
@@ -108,7 +109,7 @@ export default function Hero() {
         <div className="animate-fade-in-up opacity-0 delay-400 grid grid-cols-3 gap-2 sm:gap-4 w-full max-w-md">
           {[
             { value: "4", label: "Menu types" },
-            { value: config.courtsCount, label: "Branches" },
+            { value: config.branchesCount, label: "Branches" },
             { value: config.hoursLabel.replace(/ daily$/i, ""), label: "Hours" },
           ].map((stat) => (
             <div key={stat.label} className="glass rounded-xl px-2 sm:px-3 py-3 text-center min-w-0">

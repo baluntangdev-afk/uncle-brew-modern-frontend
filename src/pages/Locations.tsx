@@ -5,10 +5,10 @@ import { fillSiteTemplate, phoneTelHref } from "../config/siteConfig";
 import { venueFacts } from "../config/venueFacts";
 import { useSiteConfig } from "../context/SiteConfigContext";
 
-export default function CourtsCebuPage() {
+export default function LocationsPage() {
   const { config } = useSiteConfig();
   const facts = [
-    { label: "Branches", value: config.courtsCount },
+    { label: "Branches", value: config.branchesCount },
     { label: "Menu", value: "4 types" },
     { label: "Open daily", value: config.hoursLabel.replace(/ daily$/i, "") },
     { label: "Call", value: config.phoneDisplay },
@@ -33,7 +33,7 @@ export default function CourtsCebuPage() {
               Uncle Brew in <span className="text-gradient">Cebu</span>
             </h1>
             <p className="text-stone-500 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-              {fillSiteTemplate(config.courtsBlurb, config)} Order on Grab or foodpanda, or visit in person.
+              {fillSiteTemplate(config.branchesBlurb, config)} Order on Grab or foodpanda, or visit in person.
             </p>
           </header>
 
@@ -125,7 +125,7 @@ export default function CourtsCebuPage() {
             </h2>
             <p className="text-stone-500 leading-relaxed mb-4">
               {fillSiteTemplate(
-                "Uncle Brew is Cebu's neighborhood specialty coffee brand, with {courtsCount} branches. Enjoy coffee, choco, milktea, and ice cream, {hoursLabel}, pastries, Wi-Fi, and a cozy space for work or catch-ups.",
+                "Uncle Brew is Cebu's neighborhood specialty coffee brand, with {branchesCount} branches. Enjoy coffee, choco, milktea, and ice cream, {hoursLabel}, pastries, Wi-Fi, and a cozy space for work or catch-ups.",
                 config
               )}
             </p>

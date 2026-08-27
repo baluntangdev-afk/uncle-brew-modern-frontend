@@ -12,24 +12,6 @@
     "condition": null
   },
   {
-    "source": "/pickleball-courts-cebu",
-    "target": "/locations",
-    "status": "301",
-    "condition": null
-  },
-  {
-    "source": "/pickleball-minglanilla",
-    "target": "/locations/minglanilla",
-    "status": "301",
-    "condition": null
-  },
-  {
-    "source": "/pickleball-courts-minglanilla",
-    "target": "/locations/minglanilla",
-    "status": "301",
-    "condition": null
-  },
-  {
     "source": "/admin",
     "target": "/index.html",
     "status": "200",

@@ -49,7 +49,7 @@ export default function Sections() {
 
               <h3 className="text-2xl font-bold text-stone-900 mb-2">Uncle Brew Coffee in Cebu</h3>
               <p className="text-sm text-stone-500 mb-8 leading-relaxed">
-                {fillSiteTemplate(config.courtsBlurb, config)}
+                {fillSiteTemplate(config.branchesBlurb, config)}
               </p>
 
               <ul className="space-y-3 mb-8">

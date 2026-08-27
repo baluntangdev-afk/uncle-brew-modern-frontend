@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./pages/App";
 import AdminPage from "./pages/Admin";
-import CourtsCebuPage from "./pages/CourtsCebu";
+import LocationsPage from "./pages/Locations";
 import MinglanillaPage from "./pages/Minglanilla";
 import BlogPage from "./pages/Blog";
 import BlogPostPage from "./pages/BlogPost";
@@ -16,7 +16,7 @@ const SITE_URL = "https://unclebrewcoffee.com";
 const HOME_TITLE = "Uncle Brew Coffee Cebu | Specialty Coffee & Branches";
 const LOCATIONS_TITLE = "Uncle Brew Locations in Cebu | Main Branch, Minglanilla & More";
 const LOCATIONS_DESCRIPTION =
-  "Find Uncle Brew Coffee in Cebu: {courtsCount} branches, open {hoursLabel}. Main branch in Cebu City. Now open in Minglanilla. Order on Grab or foodpanda.";
+  "Find Uncle Brew Coffee in Cebu: {branchesCount} branches, open {hoursLabel}. Main branch in Cebu City. Now open in Minglanilla. Order on Grab or foodpanda.";
 const MINGLANILLA_TITLE = "Uncle Brew Minglanilla | Coffee in South Cebu";
 const MINGLANILLA_DESCRIPTION =
   "Visit Uncle Brew in Minglanilla, now open. Specialty coffee in south Cebu. Order on Grab or foodpanda, or call 0917 000 0000.";
@@ -57,12 +57,12 @@ function applyDocumentSeo(route: RouteKind, blogSlug?: string) {
 
   if (route === "locations") {
     document.title = LOCATIONS_TITLE;
-    setMeta("description", LOCATIONS_DESCRIPTION.replace("{courtsCount}", "3+").replace("{hoursLabel}", "7AM-10PM daily"));
+    setMeta("description", LOCATIONS_DESCRIPTION.replace("{branchesCount}", "3+").replace("{hoursLabel}", "7AM-10PM daily"));
     setMeta("og:title", LOCATIONS_TITLE, "property");
-    setMeta("og:description", LOCATIONS_DESCRIPTION.replace("{courtsCount}", "3+").replace("{hoursLabel}", "7AM-10PM daily"), "property");
+    setMeta("og:description", LOCATIONS_DESCRIPTION.replace("{branchesCount}", "3+").replace("{hoursLabel}", "7AM-10PM daily"), "property");
     setMeta("og:url", `${SITE_URL}/locations`, "property");
     setMeta("twitter:title", LOCATIONS_TITLE);
-    setMeta("twitter:description", LOCATIONS_DESCRIPTION.replace("{courtsCount}", "3+").replace("{hoursLabel}", "7AM-10PM daily"));
+    setMeta("twitter:description", LOCATIONS_DESCRIPTION.replace("{branchesCount}", "3+").replace("{hoursLabel}", "7AM-10PM daily"));
     setCanonical(`${SITE_URL}/locations`);
     return;
   }
@@ -131,7 +131,7 @@ function Root() {
   if (path === "/admin" || hash === "admin") route = "admin";
   else if (path === "/locations/minglanilla") route = "minglanilla";
   else if (path === "/locations") route = "locations";
-  else if (path === "/locations/minglanilla" || path === "/pickleball-courts-minglanilla") route = "minglanilla";
+  else if (path === "/locations/minglanilla") route = "minglanilla";
   else if (path === "/locations") route = "locations";
   else if (path === "/blog") route = "blog";
   else if (path.startsWith("/blog/")) {
@@ -144,7 +144,7 @@ function Root() {
   let page = <App />;
   if (route === "admin") page = <AdminPage />;
   else if (route === "minglanilla") page = <MinglanillaPage />;
-  else if (route === "locations") page = <CourtsCebuPage />;
+  else if (route === "locations") page = <LocationsPage />;
   else if (route === "blog") page = <BlogPage />;
   else if (route === "blogPost" && blogSlug) page = <BlogPostPage slug={blogSlug} />;
 
