@@ -42,7 +42,7 @@ export default function AdminModal({ title, onClose, children, wide }: Props) {
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 rounded-lg border border-stone-200 text-stone-500 hover:text-white hover:bg-white/70"
+            className="absolute top-4 right-4 w-8 h-8 rounded-lg border border-stone-200 text-stone-600 hover:text-[#111111] hover:bg-stone-100"
             aria-label="Close"
           >
             Ã

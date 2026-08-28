@@ -96,10 +96,12 @@ type AdminPopup =
   | { type: "newsletter-send" }
   | { type: "confirm"; title: string; message: string; action: () => void };
 
-const fieldClass = "w-full px-3 py-2 rounded-lg bg-black/30 border border-stone-200";
+const fieldClass =
+  "w-full px-3 py-2 rounded-lg bg-white border border-stone-200 text-[#111111] placeholder:text-stone-400";
 const primaryBtn =
-  "px-3 py-2 rounded-lg bg-[#111111] text-sm font-semibold hover:bg-[#333333]";
-const ghostBtn = "px-3 py-2 rounded-lg border border-stone-200 text-sm hover:bg-white/70";
+  "px-3 py-2 rounded-lg bg-[#111111] text-white text-sm font-semibold hover:bg-[#333333]";
+const ghostBtn =
+  "px-3 py-2 rounded-lg border border-stone-200 text-sm text-[#111111] hover:bg-white/70";
 
 export default function AdminPage() {
   const { config, loading, save, refresh } = useSiteConfig();
@@ -685,7 +687,7 @@ export default function AdminPage() {
 
   if (!hasAdminApi()) {
     return (
-      <div className="min-h-screen bg-[#faf8f5] text-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#faf8f5] text-[#111111] flex items-center justify-center px-4">
         <div className="w-full max-w-md glass border border-stone-200 rounded-2xl p-8 space-y-4">
           <div>
             <p className="text-xs uppercase tracking-widest text-[#6d50a8] font-bold mb-2">Uncle Brew Admin</p>
@@ -696,7 +698,7 @@ export default function AdminPage() {
               <code className="text-stone-700">.env.production</code> and rebuild.
             </p>
           </div>
-          <a href="/" className="block text-center text-sm text-stone-500 hover:text-white">
+          <a href="/" className="block text-center text-sm text-stone-500 hover:text-[#111111]">
             Back to site
           </a>
         </div>
@@ -706,7 +708,7 @@ export default function AdminPage() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen bg-[#faf8f5] text-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#faf8f5] text-[#111111] flex items-center justify-center px-4">
         <p className="text-stone-500">Checking admin session...</p>
       </div>
     );
@@ -714,7 +716,7 @@ export default function AdminPage() {
 
   if (!authed) {
     return (
-      <div className="min-h-screen bg-[#faf8f5] text-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-[#faf8f5] text-[#111111] flex items-center justify-center px-4">
         <form onSubmit={handleLogin} className="w-full max-w-sm glass border border-stone-200 rounded-2xl p-8 space-y-4">
           <div>
             <p className="text-xs uppercase tracking-widest text-[#6d50a8] font-bold mb-2">Uncle Brew Admin</p>
@@ -728,23 +730,23 @@ export default function AdminPage() {
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Admin password"
             autoComplete="current-password"
-            className="w-full px-4 py-3 rounded-xl bg-white/70 border border-stone-200 text-white focus:outline-none focus:border-[#111111]"
+            className="w-full px-4 py-3 rounded-xl bg-white border border-stone-200 text-[#111111] placeholder:text-stone-400 focus:outline-none focus:border-[#111111]"
             autoFocus
             disabled={loggingIn}
           />
-          {passwordStatus && <p className="text-sm text-emerald-400">{passwordStatus}</p>}
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {passwordStatus && <p className="text-sm text-emerald-700">{passwordStatus}</p>}
+          {error && <p className="text-sm text-red-600">{error}</p>}
           <button
             type="submit"
             disabled={loggingIn || !password.trim()}
-            className="w-full bg-[#111111] hover:bg-[#333333] disabled:opacity-60 font-bold py-3 rounded-xl"
+            className="w-full bg-[#111111] text-white hover:bg-[#333333] disabled:opacity-60 font-bold py-3 rounded-xl"
           >
             {loggingIn ? "Signing in..." : "Enter"}
           </button>
           <p className="text-[11px] text-stone-500 leading-relaxed">
             Password is checked on the server. After 5 failed tries your IP is locked for 15 minutes. Use a strong password and change it in Admin after first login.
           </p>
-          <a href="/" className="block text-center text-sm text-stone-500 hover:text-white">
+          <a href="/" className="block text-center text-sm text-stone-500 hover:text-[#111111]">
             Back to site
           </a>
         </form>
@@ -752,7 +754,7 @@ export default function AdminPage() {
     );
   }
 return (
-    <div className="min-h-screen bg-[#faf8f5] text-white">
+    <div className="min-h-screen bg-[#faf8f5] text-[#111111]">
       <header className="sticky top-0 z-40 border-b border-stone-200 bg-[#faf8f5]/95 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
@@ -763,18 +765,18 @@ return (
             <button
               type="button"
               onClick={() => void refresh()}
-              className="px-3 py-2 rounded-xl border border-stone-200 text-sm hover:bg-white/70"
+              className="px-3 py-2 rounded-xl border border-stone-200 text-sm text-[#111111] hover:bg-white/70"
             >
               Reload
             </button>
             <button
               type="button"
               onClick={() => void logout()}
-              className="px-3 py-2 rounded-xl border border-stone-200 text-sm hover:bg-white/70"
+              className="px-3 py-2 rounded-xl border border-stone-200 text-sm text-[#111111] hover:bg-white/70"
             >
               Log out
             </button>
-            <a href="/" className="px-3 py-2 rounded-xl bg-white/10 text-sm hover:bg-white/15">
+            <a href="/" className="px-3 py-2 rounded-xl border border-stone-200 text-sm text-[#111111] hover:bg-white/70">
               View site
             </a>
           </div>
@@ -805,8 +807,8 @@ return (
                         onClick={() => goSection(item.id)}
                         className={`shrink-0 text-left rounded-xl px-3 py-2.5 transition-colors border ${
                           active
-                            ? "bg-[#111111]/20 border-[#111111]/50 text-white"
-                            : "bg-white/[0.03] border-stone-200 text-stone-600 hover:bg-white/70 hover:text-white"
+                            ? "bg-[#111111] border-[#111111] text-white"
+                            : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50 hover:text-[#111111]"
                         }`}
                       >
                         <span className="block text-sm font-semibold whitespace-nowrap">{item.label}</span>
@@ -859,9 +861,9 @@ return (
                             ["Phone", draft.phoneDisplay],
                             ["Customers", draft.customersCount],
                           ].map(([label, value]) => (
-                            <div key={label} className="rounded-xl border border-stone-200 bg-white/[0.03] p-3">
+                            <div key={label} className="rounded-xl border border-stone-200 bg-white p-3">
                               <div className="text-[10px] uppercase tracking-widest text-stone-500">{label}</div>
-                              <div className="text-white font-semibold mt-1 truncate">{value || "n/a"}</div>
+                              <div className="text-[#111111] font-semibold mt-1 truncate">{value || "n/a"}</div>
                             </div>
                           ))}
                         </div>
@@ -886,10 +888,10 @@ return (
                         {draft.locations.map((loc) => (
                           <div
                             key={loc.id}
-                            className="rounded-xl border border-stone-200 bg-white/70 p-4 flex flex-wrap items-center justify-between gap-3"
+                            className="rounded-xl border border-stone-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3"
                           >
                             <div className="min-w-0">
-                              <div className="font-semibold text-white">{loc.name}</div>
+                              <div className="font-semibold text-[#111111]">{loc.name}</div>
                               <div className="text-xs text-stone-500 mt-0.5">
                                 {loc.status}
                                 {loc.detail ? ` · ${loc.detail}` : ""}
@@ -905,7 +907,7 @@ return (
                               </button>
                               <button
                                 type="button"
-                                className="px-3 py-2 rounded-lg text-sm text-red-400 hover:text-red-300"
+                                className="px-3 py-2 rounded-lg text-sm text-red-600 hover:text-red-700"
                                 onClick={() =>
                                   setPopup({
                                     type: "confirm",
@@ -952,9 +954,9 @@ return (
                         {draft.merchItems.map((item) => (
                           <div
                             key={item.id}
-                            className="rounded-xl border border-stone-200 bg-white/70 p-4 flex items-center gap-4"
+                            className="rounded-xl border border-stone-200 bg-white p-4 flex items-center gap-4"
                           >
-                            <div className="w-14 h-14 rounded-lg overflow-hidden border border-stone-200 bg-black/40 shrink-0">
+                            <div className="w-14 h-14 rounded-lg overflow-hidden border border-stone-200 bg-stone-100 shrink-0">
                               {item.imageUrl ? (
                                 <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -964,7 +966,7 @@ return (
                               )}
                             </div>
                             <div className="min-w-0 flex-1">
-                              <div className="font-semibold text-white">{item.name}</div>
+                              <div className="font-semibold text-[#111111]">{item.name}</div>
                               <div className="text-xs text-stone-500">{item.status}</div>
                             </div>
                             <button
@@ -976,7 +978,7 @@ return (
                             </button>
                             <button
                               type="button"
-                              className="text-xs text-red-400 hover:text-red-300"
+                              className="text-xs text-red-600 hover:text-red-700"
                               onClick={() =>
                                 setPopup({
                                   type: "confirm",
@@ -1014,10 +1016,10 @@ return (
                         {draft.faqs.map((faq) => (
                           <div
                             key={faq.id}
-                            className="rounded-xl border border-stone-200 bg-white/70 p-4 flex flex-wrap items-start justify-between gap-3"
+                            className="rounded-xl border border-stone-200 bg-white p-4 flex flex-wrap items-start justify-between gap-3"
                           >
                             <div className="min-w-0 flex-1">
-                              <div className="font-semibold text-white">{faq.question}</div>
+                              <div className="font-semibold text-[#111111]">{faq.question}</div>
                               <p className="text-xs text-stone-500 mt-1 line-clamp-2">{faq.answer}</p>
                             </div>
                             <div className="flex gap-2">
@@ -1030,7 +1032,7 @@ return (
                               </button>
                               <button
                                 type="button"
-                                className="text-xs text-red-400 hover:text-red-300 px-2"
+                                className="text-xs text-red-600 hover:text-red-700 px-2"
                                 onClick={() =>
                                   setPopup({
                                     type: "confirm",
@@ -1069,10 +1071,10 @@ return (
                         {draft.blogPosts.map((post) => (
                           <div
                             key={post.id}
-                            className="rounded-xl border border-stone-200 bg-white/70 p-4 flex flex-wrap items-start justify-between gap-3"
+                            className="rounded-xl border border-stone-200 bg-white p-4 flex flex-wrap items-start justify-between gap-3"
                           >
                             <div className="min-w-0 flex-1">
-                              <div className="font-semibold text-white">{post.title}</div>
+                              <div className="font-semibold text-[#111111]">{post.title}</div>
                               <div className="text-xs text-stone-500 mt-1">
                                 {post.published ? "Published" : "Draft"} · /blog/{post.slug}
                               </div>
@@ -1087,7 +1089,7 @@ return (
                               </button>
                               <button
                                 type="button"
-                                className="text-xs text-red-400 hover:text-red-300 px-2"
+                                className="text-xs text-red-600 hover:text-red-700 px-2"
                                 onClick={() =>
                                   setPopup({
                                     type: "confirm",
@@ -1126,12 +1128,12 @@ return (
                         </button>
                       </div>
                     </div>
-                    {smtpStatus && <p className="text-sm text-emerald-400">{smtpStatus}</p>}
-                    {smtpError && <p className="text-sm text-red-400">{smtpError}</p>}
+                    {smtpStatus && <p className="text-sm text-emerald-700">{smtpStatus}</p>}
+                    {smtpError && <p className="text-sm text-red-600">{smtpError}</p>}
                     {smtpLoading ? (
                       <p className="text-sm text-stone-500">Loading SMTP settings...</p>
                     ) : (
-                      <div className="rounded-xl border border-stone-200 bg-white/[0.03] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                      <div className="rounded-xl border border-stone-200 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                         <div>
                           <span className="text-xs text-stone-500 block mb-0.5">Host</span>
                           <span className="text-stone-700">{smtpHost || "n/a"}</span>
@@ -1142,7 +1144,7 @@ return (
                         </div>
                         <div>
                           <span className="text-xs text-stone-500 block mb-0.5">Password configured</span>
-                          <span className={smtpSettings?.passwordConfigured ? "text-emerald-400" : "text-amber-300"}>
+                          <span className={smtpSettings?.passwordConfigured ? "text-emerald-700" : "text-amber-700"}>
                             {smtpSettings?.passwordConfigured ? "Yes" : "No"}
                           </span>
                         </div>
@@ -1164,8 +1166,8 @@ return (
                         Change password
                       </button>
                     </div>
-                    {passwordStatus && <p className="text-sm text-emerald-400">{passwordStatus}</p>}
-                    {passwordError && <p className="text-sm text-red-400">{passwordError}</p>}
+                    {passwordStatus && <p className="text-sm text-emerald-700">{passwordStatus}</p>}
+                    {passwordError && <p className="text-sm text-red-600">{passwordError}</p>}
                   </section>
                 )}
 
@@ -1185,19 +1187,19 @@ return (
                         </button>
                       </div>
                     </div>
-                    {fbStatus && <p className="text-sm text-emerald-400">{fbStatus}</p>}
-                    {fbError && <p className="text-sm text-red-400">{fbError}</p>}
+                    {fbStatus && <p className="text-sm text-emerald-700">{fbStatus}</p>}
+                    {fbError && <p className="text-sm text-red-600">{fbError}</p>}
                     {fbLoading ? (
                       <p className="text-sm text-stone-500">Loading Facebook settings...</p>
                     ) : (
-                      <div className="rounded-xl border border-stone-200 bg-white/[0.03] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                      <div className="rounded-xl border border-stone-200 bg-white p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                         <div>
                           <span className="text-xs text-stone-500 block mb-0.5">Page ID</span>
                           <span className="text-stone-700 font-medium">{fbSettings?.pageId || "n/a"}</span>
                         </div>
                         <div>
                           <span className="text-xs text-stone-500 block mb-0.5">Token configured</span>
-                          <span className={fbSettings?.tokenConfigured ? "text-emerald-400" : "text-amber-300"}>
+                          <span className={fbSettings?.tokenConfigured ? "text-emerald-700" : "text-amber-700"}>
                             {fbSettings?.tokenConfigured ? "Yes" : "No"}
                           </span>
                         </div>
@@ -1235,14 +1237,14 @@ return (
                         </div>
                       )}
                     </div>
-                    {newsletterStatus && <p className="text-sm text-emerald-400">{newsletterStatus}</p>}
-                    {newsletterError && <p className="text-sm text-red-400">{newsletterError}</p>}
+                    {newsletterStatus && <p className="text-sm text-emerald-700">{newsletterStatus}</p>}
+                    {newsletterError && <p className="text-sm text-red-600">{newsletterError}</p>}
                     {!hasNewsletterApi() ? (
                       <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
                         Set <code className="text-amber-50">VITE_API_URL</code> to enable newsletter sends.
                       </div>
                     ) : (
-                      <div className="rounded-xl border border-stone-200 bg-white/[0.03] p-4 space-y-3">
+                      <div className="rounded-xl border border-stone-200 bg-white p-4 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h3 className="text-sm font-bold text-stone-900">
                             {newsletterLoading
@@ -1253,13 +1255,13 @@ return (
                             type="button"
                             onClick={() => void copySubscriberEmails()}
                             disabled={subscribers.length === 0}
-                            className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs hover:bg-white/70 disabled:opacity-40"
+                            className="px-3 py-1.5 rounded-lg border border-stone-200 text-xs text-[#111111] hover:bg-white/70 disabled:opacity-40"
                           >
                             Copy emails
                           </button>
                         </div>
                         {subscribers.length > 0 ? (
-                          <ul className="max-h-56 overflow-y-auto rounded-xl border border-stone-200 divide-y divide-white/5 bg-black/20">
+                          <ul className="max-h-56 overflow-y-auto rounded-xl border border-stone-200 divide-y divide-stone-100 bg-white">
                             {subscribers.map((s) => (
                               <li
                                 key={s.email}
@@ -1269,7 +1271,7 @@ return (
                                 <button
                                   type="button"
                                   onClick={() => askRemoveSubscriber(s.email)}
-                                  className="shrink-0 text-xs text-red-400 hover:text-red-300"
+                                  className="shrink-0 text-xs text-red-600 hover:text-red-700"
                                 >
                                   Remove
                                 </button>
@@ -1504,7 +1506,7 @@ return (
               if (!item) return <p className="text-sm text-stone-500">Item not found.</p>;
               return (
                 <div className="space-y-3">
-                  <div className="aspect-square w-28 rounded-xl overflow-hidden border border-stone-200 bg-black/40">
+                  <div className="aspect-square w-28 rounded-xl overflow-hidden border border-stone-200 bg-stone-100">
                     {item.imageUrl ? (
                       <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
                     ) : (
@@ -1654,7 +1656,7 @@ return (
                       href={`/blog/${post.slug}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-xs text-stone-500 hover:text-white self-center"
+                      className="text-xs text-stone-500 hover:text-[#111111] self-center"
                     >
                       Preview
                     </a>
@@ -1729,7 +1731,7 @@ return (
                   className={fieldClass}
                 />
               </label>
-              {smtpError && <p className="text-sm text-red-400">{smtpError}</p>}
+              {smtpError && <p className="text-sm text-red-600">{smtpError}</p>}
               <button type="submit" disabled={smtpSaving} className={primaryBtn}>
                 {smtpSaving ? "Saving..." : "Save SMTP settings"}
               </button>
@@ -1762,7 +1764,7 @@ return (
                   className={fieldClass}
                 />
               </label>
-              {fbError && <p className="text-sm text-red-400">{fbError}</p>}
+              {fbError && <p className="text-sm text-red-600">{fbError}</p>}
               <button type="submit" disabled={fbSaving} className={primaryBtn}>
                 {fbSaving ? "Saving..." : "Save Facebook settings"}
               </button>
@@ -1806,7 +1808,7 @@ return (
                   required
                 />
               </label>
-              {passwordError && <p className="text-sm text-red-400">{passwordError}</p>}
+              {passwordError && <p className="text-sm text-red-600">{passwordError}</p>}
               <button type="submit" disabled={passwordSaving} className={primaryBtn}>
                 {passwordSaving ? "Updating..." : "Update password"}
               </button>
@@ -1824,7 +1826,7 @@ return (
                   className={`${fieldClass} resize-y`}
                 />
               </label>
-              {newsletterError && <p className="text-sm text-red-400">{newsletterError}</p>}
+              {newsletterError && <p className="text-sm text-red-600">{newsletterError}</p>}
               <button
                 type="submit"
                 disabled={addingSubscribers || !manualEmails.trim()}
@@ -1857,7 +1859,7 @@ return (
                   required
                 />
               </label>
-              {newsletterError && <p className="text-sm text-red-400">{newsletterError}</p>}
+              {newsletterError && <p className="text-sm text-red-600">{newsletterError}</p>}
               <button type="submit" disabled={sending || subscribers.length === 0} className={primaryBtn}>
                 {sending ? "Sending..." : `Send to all (${subscribers.length})`}
               </button>
@@ -1870,8 +1872,8 @@ return (
         <div className="fixed bottom-0 inset-x-0 z-40 border-t border-stone-200 bg-[#faf8f5]/95 backdrop-blur-md">
           <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 text-sm">
-              {status && <p className="text-emerald-400 truncate">{status}</p>}
-              {error && <p className="text-red-400 truncate">{error}</p>}
+              {status && <p className="text-emerald-700 truncate">{status}</p>}
+              {error && <p className="text-red-600 truncate">{error}</p>}
               {!status && !error && (
                 <p className="text-stone-500 truncate">
                   {hasRemoteConfig()
@@ -1884,7 +1886,7 @@ return (
               <button
                 type="button"
                 onClick={() => setDraft(defaultSiteConfig)}
-                className="px-4 py-2.5 rounded-xl border border-stone-200 hover:bg-white/70 text-sm"
+                className="px-4 py-2.5 rounded-xl border border-stone-200 text-[#111111] hover:bg-white/70 text-sm"
               >
                 Reset defaults
               </button>
@@ -1892,7 +1894,7 @@ return (
                 type="submit"
                 form="admin-site-form"
                 disabled={saving}
-                className="bg-[#111111] hover:bg-[#333333] disabled:opacity-60 font-bold px-5 py-2.5 rounded-xl text-sm"
+                className="bg-[#111111] text-white hover:bg-[#333333] disabled:opacity-60 font-bold px-5 py-2.5 rounded-xl text-sm"
               >
                 {saving ? "Saving..." : "Save website content"}
               </button>
