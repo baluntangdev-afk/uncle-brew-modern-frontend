@@ -1,5 +1,5 @@
 import { defaultSiteConfig, normalizeSiteConfig, type SiteConfig } from "./siteConfig";
-import { adminHeaders, hasAdminApi } from "./adminApi";
+import { adminHeaders, hasAdminApi, siteBrandHeaders } from "./adminApi";
 
 const LOCAL_KEY = "uncle-brew-site-config-v1";
 
@@ -41,7 +41,7 @@ export async function fetchSiteConfig(): Promise<SiteConfig> {
   if (base) {
     try {
       const res = await fetch(`${base}/api/site-config?t=${Date.now()}`, {
-        headers: { Accept: "application/json" },
+        headers: siteBrandHeaders({ Accept: "application/json" }),
         cache: "no-store",
       });
       if (res.ok) {

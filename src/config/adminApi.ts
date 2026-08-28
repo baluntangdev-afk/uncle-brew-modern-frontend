@@ -6,6 +6,13 @@ export function hasAdminApi() {
   return Boolean(API_BASE);
 }
 
+export function siteBrandHeaders(extra?: HeadersInit): HeadersInit {
+  return {
+    "X-Site-Brand": "uncle-brew",
+    ...extra,
+  };
+}
+
 function ensureApi() {
   if (!API_BASE) throw new Error("VITE_API_URL is not set.");
   return API_BASE;
@@ -21,11 +28,11 @@ export function clearAdminSession() {
 
 export function adminHeaders(extra?: HeadersInit): HeadersInit {
   const session = getAdminSession();
-  return {
+  return siteBrandHeaders({
     Accept: "application/json",
     ...(session ? { "X-Admin-Session": session } : {}),
     ...extra,
-  };
+  });
 }
 
 function readApiError(payload: { message?: string; errors?: Record<string, string[] | string> }, fallback: string) {
@@ -49,7 +56,7 @@ export async function adminLogin(password: string): Promise<void> {
   const res = await fetch(`${ensureApi()}/api/admin/login`, {
     method: "POST",
     credentials: "include",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers: siteBrandHeaders({ "Content-Type": "application/json", Accept: "application/json" }),
     body: JSON.stringify({ password }),
   });
   const payload = (await res.json().catch(() => ({}))) as {
