@@ -76,6 +76,15 @@ export default function LocationsPage() {
                     </span>
                   </div>
                   {extra?.city && <p className="text-sm text-stone-500 mb-3">{extra.city}</p>}
+                  {loc.address && (
+                    <p className="text-sm text-stone-700 mb-3 flex items-start gap-2">
+                      <svg className="w-4 h-4 shrink-0 mt-0.5 text-[#6d50a8]" viewBox="0 0 24 24" fill="none" aria-hidden>
+                        <path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z" stroke="currentColor" strokeWidth="1.5" />
+                        <circle cx="12" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.5" />
+                      </svg>
+                      <span>{loc.address}</span>
+                    </p>
+                  )}
                   <p className="text-stone-500 leading-relaxed mb-5">
                     {extra?.summary
                       ? fillSiteTemplate(extra.summary, config)
@@ -138,7 +147,7 @@ export default function LocationsPage() {
           <section className="text-center">
             <h2 className="text-2xl font-black text-stone-900 mb-3">Ready to order?</h2>
             <p className="text-stone-500 mb-6 max-w-lg mx-auto">
-              Order on Grab or foodpanda for delivery, walk in for dine-in or takeaway, or contact us for events and the merch waitlist.
+              Order on Grab or foodpanda for delivery, walk in for dine-in or takeaway, or contact us for events and catering.
             </p>
             <div className="flex flex-col items-center gap-4">
               <DeliveryLinks />

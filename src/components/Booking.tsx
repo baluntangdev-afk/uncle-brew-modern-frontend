@@ -1,4 +1,4 @@
-﻿import { venueFacts } from "../config/venueFacts";
+import { venueFacts } from "../config/venueFacts";
 import DeliveryLinks from "./DeliveryLinks";
 
 export default function Booking() {

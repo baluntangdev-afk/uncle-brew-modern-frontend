@@ -1,15 +1,15 @@
 import { FormEvent, useEffect, useState } from "react";
 import {
   BRANCH_STATUSES,
-  MERCH_STATUSES,
+  MENU_STATUSES,
   defaultSiteConfig,
   slugify,
   type BlogPost,
   type BranchLocation,
   type BranchStatus,
   type FaqItem,
-  type MerchItem,
-  type MerchStatus,
+  type MenuItem,
+  type MenuStatus,
   type SiteConfig,
 } from "../config/siteConfig";
 import {
@@ -45,7 +45,7 @@ function newId() {
 type AdminSection =
   | "hero"
   | "locations"
-  | "merch"
+  | "menu"
   | "faq"
   | "blog"
   | "newsletter"
@@ -53,7 +53,7 @@ type AdminSection =
   | "smtp"
   | "security";
 
-const SITE_CONTENT_SECTIONS: AdminSection[] = ["hero", "locations", "merch", "faq", "blog"];
+const SITE_CONTENT_SECTIONS: AdminSection[] = ["hero", "locations", "menu", "faq", "blog"];
 
 const ADMIN_NAV: { group: string; items: { id: AdminSection; label: string; hint: string }[] }[] = [
   {
@@ -61,7 +61,7 @@ const ADMIN_NAV: { group: string; items: { id: AdminSection; label: string; hint
     items: [
       { id: "hero", label: "Hero & stats", hint: "Badge, rates, hours, phone" },
       { id: "locations", label: "Locations", hint: "Branches & open status" },
-      { id: "merch", label: "Merch", hint: "Gear section & images" },
+      { id: "menu", label: "Menu", hint: "Menu section & images" },
       { id: "faq", label: "FAQ", hint: "Homepage questions" },
       { id: "blog", label: "Blog", hint: "Posts & publish" },
     ],
@@ -84,9 +84,9 @@ function parseAdminSection(raw: string): AdminSection | null {
 
 type AdminPopup =
   | { type: "hero" }
-  | { type: "merch-intro" }
+  | { type: "menu-intro" }
   | { type: "location"; id: string }
-  | { type: "merch"; id: string }
+  | { type: "menu"; id: string }
   | { type: "faq"; id: string }
   | { type: "blog"; id: string }
   | { type: "smtp" }
@@ -325,6 +325,7 @@ export default function AdminPage() {
           id,
           name: "New location",
           detail: "",
+          address: "",
           status: "Coming Soon" as BranchStatus,
         },
       ],
@@ -339,24 +340,24 @@ export default function AdminPage() {
     }));
   }
 
-  function updateMerchItem(id: string, patch: Partial<MerchItem>) {
+  function updateMenuItem(id: string, patch: Partial<MenuItem>) {
     setDraft((prev) => ({
       ...prev,
-      merchItems: prev.merchItems.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+      menuItems: prev.menuItems.map((item) => (item.id === id ? { ...item, ...patch } : item)),
     }));
   }
 
-  function addMerchItem() {
-    const id = `merch-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+  function addMenuItem() {
+    const id = `menu-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     setDraft((prev) => ({
       ...prev,
-      merchItems: [
-        ...prev.merchItems,
+      menuItems: [
+        ...prev.menuItems,
         {
           id,
-          name: "New item",
+          name: "New menu item",
           detail: "",
-          status: "Coming Soon" as MerchStatus,
+          status: "Available" as MenuStatus,
           imageUrl: "",
         },
       ],
@@ -364,10 +365,10 @@ export default function AdminPage() {
     return id;
   }
 
-  function removeMerchItem(id: string) {
+  function removeMenuItem(id: string) {
     setDraft((prev) => ({
       ...prev,
-      merchItems: prev.merchItems.filter((item) => item.id !== id),
+      menuItems: prev.menuItems.filter((item) => item.id !== id),
     }));
   }
 
@@ -441,13 +442,13 @@ export default function AdminPage() {
     }));
   }
 
-  async function handleMerchImageUpload(id: string, file: File | null) {
+  async function handleMenuImageUpload(id: string, file: File | null) {
     if (!file) return;
     setError(null);
     try {
-      // Match the public merch image box (square cover crop)
+      // Match the public menu image box (square cover crop)
       const imageUrl = await resizeImageToBox(file, 640, 640, 0.82);
-      updateMerchItem(id, { imageUrl });
+      updateMenuItem(id, { imageUrl });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Image upload failed.");
     }
@@ -894,6 +895,7 @@ return (
                               <div className="font-semibold text-[#111111]">{loc.name}</div>
                               <div className="text-xs text-stone-500 mt-0.5">
                                 {loc.status}
+                                {loc.address ? ` · ${loc.address}` : ""}
                                 {loc.detail ? ` · ${loc.detail}` : ""}
                               </div>
                             </div>
@@ -928,30 +930,30 @@ return (
                       </section>
                     )}
 
-                    {section === "merch" && (
+                    {section === "menu" && (
                       <section className="glass border border-stone-200 rounded-2xl p-6 space-y-4">
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <h2 className="text-lg font-bold">Merch section</h2>
+                            <h2 className="text-lg font-bold">Menu section</h2>
                             <p className="text-xs text-stone-500 mt-1">Edit intro copy and items in popups.</p>
                           </div>
                           <div className="flex gap-2">
-                            <button type="button" className={ghostBtn} onClick={() => setPopup({ type: "merch-intro" })}>
+                            <button type="button" className={ghostBtn} onClick={() => setPopup({ type: "menu-intro" })}>
                               Edit intro
                             </button>
                             <button
                               type="button"
                               className={primaryBtn}
-                              onClick={() => setPopup({ type: "merch", id: addMerchItem() })}
+                              onClick={() => setPopup({ type: "menu", id: addMenuItem() })}
                             >
                               Add item
                             </button>
                           </div>
                         </div>
                         <p className="text-sm text-stone-600">
-                          {draft.merchTitle} · {draft.merchBadge || "No badge"}
+                          {draft.menuTitle} · {draft.menuBadge || "No badge"}
                         </p>
-                        {draft.merchItems.map((item) => (
+                        {draft.menuItems.map((item) => (
                           <div
                             key={item.id}
                             className="rounded-xl border border-stone-200 bg-white p-4 flex items-center gap-4"
@@ -972,7 +974,7 @@ return (
                             <button
                               type="button"
                               className={ghostBtn}
-                              onClick={() => setPopup({ type: "merch", id: item.id })}
+                              onClick={() => setPopup({ type: "menu", id: item.id })}
                             >
                               Edit
                             </button>
@@ -982,10 +984,10 @@ return (
                               onClick={() =>
                                 setPopup({
                                   type: "confirm",
-                                  title: "Remove merch item",
+                                  title: "Remove menu item",
                                   message: `Remove ${item.name}?`,
                                   action: () => {
-                                    removeMerchItem(item.id);
+                                    removeMenuItem(item.id);
                                     setPopup(null);
                                   },
                                 })
@@ -1295,16 +1297,16 @@ return (
 
       {popup && (
         <AdminModal
-          wide={popup.type === "hero" || popup.type === "blog" || popup.type === "merch"}
+          wide={popup.type === "hero" || popup.type === "blog" || popup.type === "menu"}
           title={
             popup.type === "hero"
               ? "Edit hero & stats"
-              : popup.type === "merch-intro"
-                ? "Edit merch intro"
+              : popup.type === "menu-intro"
+                ? "Edit menu intro"
                 : popup.type === "location"
                   ? "Edit location"
-                  : popup.type === "merch"
-                    ? "Edit merch item"
+                  : popup.type === "menu"
+                    ? "Edit menu item"
                     : popup.type === "faq"
                       ? "Edit FAQ"
                       : popup.type === "blog"
@@ -1424,21 +1426,21 @@ return (
             </div>
           )}
 
-          {popup.type === "merch-intro" && (
+          {popup.type === "menu-intro" && (
             <div className="space-y-3">
               <label className="block space-y-1">
                 <span className="text-xs text-stone-500">Title</span>
                 <input
-                  value={draft.merchTitle}
-                  onChange={(e) => setDraft({ ...draft, merchTitle: e.target.value })}
+                  value={draft.menuTitle}
+                  onChange={(e) => setDraft({ ...draft, menuTitle: e.target.value })}
                   className={fieldClass}
                 />
               </label>
               <label className="block space-y-1">
                 <span className="text-xs text-stone-500">Description</span>
                 <textarea
-                  value={draft.merchDescription}
-                  onChange={(e) => setDraft({ ...draft, merchDescription: e.target.value })}
+                  value={draft.menuDescription}
+                  onChange={(e) => setDraft({ ...draft, menuDescription: e.target.value })}
                   rows={3}
                   className={`${fieldClass} resize-y`}
                 />
@@ -1446,8 +1448,8 @@ return (
               <label className="block space-y-1">
                 <span className="text-xs text-stone-500">Section badge</span>
                 <input
-                  value={draft.merchBadge}
-                  onChange={(e) => setDraft({ ...draft, merchBadge: e.target.value })}
+                  value={draft.menuBadge}
+                  onChange={(e) => setDraft({ ...draft, menuBadge: e.target.value })}
                   className={fieldClass}
                 />
               </label>
@@ -1486,6 +1488,15 @@ return (
                     </select>
                   </label>
                   <label className="block space-y-1">
+                    <span className="text-xs text-stone-500">Address</span>
+                    <input
+                      value={loc.address}
+                      onChange={(e) => updateLocation(loc.id, { address: e.target.value })}
+                      className={fieldClass}
+                      placeholder="Street, city, province"
+                    />
+                  </label>
+                  <label className="block space-y-1">
                     <span className="text-xs text-stone-500">Detail</span>
                     <input
                       value={loc.detail}
@@ -1500,9 +1511,9 @@ return (
               );
             })()}
 
-          {popup.type === "merch" &&
+          {popup.type === "menu" &&
             (() => {
-              const item = draft.merchItems.find((m) => m.id === popup.id);
+              const item = draft.menuItems.find((m) => m.id === popup.id);
               if (!item) return <p className="text-sm text-stone-500">Item not found.</p>;
               return (
                 <div className="space-y-3">
@@ -1521,7 +1532,7 @@ return (
                     className="block w-full text-xs text-stone-500 file:mr-2 file:py-1.5 file:px-2 file:rounded-lg file:border-0 file:bg-[#111111] file:text-white file:text-xs file:font-semibold"
                     onChange={(e) => {
                       const file = e.target.files?.[0] ?? null;
-                      void handleMerchImageUpload(item.id, file);
+                      void handleMenuImageUpload(item.id, file);
                       e.target.value = "";
                     }}
                   />
@@ -1529,7 +1540,7 @@ return (
                     <span className="text-xs text-stone-500">Name</span>
                     <input
                       value={item.name}
-                      onChange={(e) => updateMerchItem(item.id, { name: e.target.value })}
+                      onChange={(e) => updateMenuItem(item.id, { name: e.target.value })}
                       className={fieldClass}
                     />
                   </label>
@@ -1537,10 +1548,10 @@ return (
                     <span className="text-xs text-stone-500">Status</span>
                     <select
                       value={item.status}
-                      onChange={(e) => updateMerchItem(item.id, { status: e.target.value as MerchStatus })}
+                      onChange={(e) => updateMenuItem(item.id, { status: e.target.value as MenuStatus })}
                       className={fieldClass}
                     >
-                      {MERCH_STATUSES.map((s) => (
+                      {MENU_STATUSES.map((s) => (
                         <option key={s} value={s}>
                           {s}
                         </option>
@@ -1551,7 +1562,7 @@ return (
                     <span className="text-xs text-stone-500">Detail</span>
                     <input
                       value={item.detail}
-                      onChange={(e) => updateMerchItem(item.id, { detail: e.target.value })}
+                      onChange={(e) => updateMenuItem(item.id, { detail: e.target.value })}
                       className={fieldClass}
                     />
                   </label>

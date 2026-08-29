@@ -1,4 +1,4 @@
-import { fillSiteTemplate, merchStatusBadgeClass, statusBadgeClass, statusDotClass } from "../config/siteConfig";
+import { fillSiteTemplate, menuStatusBadgeClass, statusBadgeClass, statusDotClass } from "../config/siteConfig";
 import { useSiteConfig } from "../context/SiteConfigContext";
 import DeliveryLinks from "./DeliveryLinks";
 
@@ -13,7 +13,7 @@ export default function Sections() {
         <div className="text-center mb-16">
           <span className="inline-block text-xs font-bold uppercase tracking-widest text-[#6d50a8] mb-3">What We Offer</span>
           <h2 id="offer-heading" className="text-4xl md:text-5xl font-black text-stone-900 mb-4">
-            Coffee branches &amp; gear in <span className="text-gradient">Cebu</span>
+            Branches &amp; menu in <span className="text-gradient">Cebu</span>
           </h2>
           <p className="text-stone-500 max-w-xl mx-auto text-base">Coffee, choco, milktea, and ice cream across Cebu.</p>
           <div className="divider max-w-xs mx-auto mt-6" />
@@ -60,6 +60,9 @@ export default function Sections() {
                       <div className="min-w-0">
                         <div className="font-semibold text-stone-900 text-sm break-words">{c.name}</div>
                         <div className="text-xs text-stone-500 mt-0.5 break-words">{c.detail}</div>
+                        {c.address && (
+                          <div className="text-xs text-stone-600 mt-1 break-words">{c.address}</div>
+                        )}
                       </div>
                     </div>
                     <span className={`self-start sm:self-center text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${statusBadgeClass(c.status)}`}>
@@ -80,40 +83,41 @@ export default function Sections() {
             </div>
           </article>
 
-          {/* Merch Card */}
-          <article className="group relative rounded-2xl overflow-hidden glass border border-stone-200/80 hover:border-[#111111]/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10 flex flex-col" id="merch">
+          {/* Menu Card */}
+          <article className="group relative rounded-2xl overflow-hidden glass border border-stone-200/80 hover:border-[#111111]/40 transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/10 flex flex-col" id="menu">
             <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-[#111111]/10 rounded-full blur-3xl group-hover:bg-[#111111]/20 transition-all duration-500" />
 
             <div className="relative p-8 flex flex-col flex-1">
               <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#111111] to-[#111111] flex items-center justify-center mb-6 shadow-lg shadow-black/30 group-hover:scale-110 transition-transform duration-300">
                 <svg className="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-                  <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M6 3h12v2H6V3z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                  <path d="M8 5v12a2 2 0 002 2h4a2 2 0 002-2V5" stroke="currentColor" strokeWidth="1.5" />
+                  <path d="M10 9h4M10 13h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </div>
 
-              <h3 className="text-2xl font-bold text-stone-900 mb-2">{config.merchTitle}</h3>
-              <p className="text-sm text-stone-500 mb-6 leading-relaxed">{config.merchDescription}</p>
+              <h3 className="text-2xl font-bold text-stone-900 mb-2">{config.menuTitle}</h3>
+              <p className="text-sm text-stone-500 mb-6 leading-relaxed">{config.menuDescription}</p>
 
-              {config.merchBadge && (
+              {config.menuBadge && (
                 <div className="mb-4">
                   <span
-                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-bold ${merchStatusBadgeClass(
-                      config.merchBadge === "Available"
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border text-xs font-bold ${menuStatusBadgeClass(
+                      config.menuBadge === "Available"
                         ? "Available"
-                        : config.merchBadge === "Sold Out"
+                        : config.menuBadge === "Sold Out"
                           ? "Sold Out"
                           : "Coming Soon"
                     )}`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
-                    {config.merchBadge}
+                    {config.menuBadge}
                   </span>
                 </div>
               )}
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-8 flex-1 content-start">
-                {config.merchItems.map((item) => (
+                {config.menuItems.map((item) => (
                   <div
                     key={item.id}
                     title={item.detail || item.status}
@@ -153,16 +157,16 @@ export default function Sections() {
 
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="#contact"
+                  href="#order"
                   className="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#333333] text-white text-sm font-bold px-6 py-3 rounded-xl shadow-lg shadow-black/20 hover:shadow-black/40 transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  Ask About Merch
+                  Order Now
                 </a>
                 <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 glass hover:bg-stone-100 text-white text-sm font-semibold px-5 py-3 rounded-xl border border-stone-200 transition-all duration-300 hover:-translate-y-0.5"
+                  href="/locations"
+                  className="inline-flex items-center gap-2 glass hover:bg-stone-100 text-stone-900 text-sm font-semibold px-5 py-3 rounded-xl border border-stone-200 transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  Join Waitlist
+                  View Locations
                 </a>
               </div>
             </div>

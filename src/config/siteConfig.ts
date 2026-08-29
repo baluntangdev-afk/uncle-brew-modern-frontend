@@ -1,22 +1,28 @@
 export type BranchStatus = "Open" | "Soft Opening" | "Coming Soon";
 
-export type MerchStatus = "Available" | "Coming Soon" | "Sold Out";
+export type MenuStatus = "Available" | "Coming Soon" | "Sold Out";
 
 export type BranchLocation = {
   id: string;
   name: string;
   detail: string;
+  address: string;
   status: BranchStatus;
 };
 
-export type MerchItem = {
+export type MenuItem = {
   id: string;
   name: string;
   detail: string;
-  status: MerchStatus;
+  status: MenuStatus;
   /** Resized JPEG data URL or absolute/relative image URL */
   imageUrl: string;
 };
+
+/** @deprecated Use MenuItem */
+export type MerchItem = MenuItem;
+/** @deprecated Use MenuStatus */
+export type MerchStatus = MenuStatus;
 
 export type FaqItem = {
   id: string;
@@ -45,17 +51,20 @@ export type SiteConfig = {
   phoneDisplay: string;
   branchesBlurb: string;
   locations: BranchLocation[];
-  merchTitle: string;
-  merchDescription: string;
-  merchBadge: string;
-  merchItems: MerchItem[];
+  menuTitle: string;
+  menuDescription: string;
+  menuBadge: string;
+  menuItems: MenuItem[];
   faqs: FaqItem[];
   blogPosts: BlogPost[];
 };
 
 export const BRANCH_STATUSES: BranchStatus[] = ["Open", "Soft Opening", "Coming Soon"];
 
-export const MERCH_STATUSES: MerchStatus[] = ["Available", "Coming Soon", "Sold Out"];
+export const MENU_STATUSES: MenuStatus[] = ["Available", "Coming Soon", "Sold Out"];
+
+/** @deprecated Use MENU_STATUSES */
+export const MERCH_STATUSES = MENU_STATUSES;
 
 export const defaultSiteConfig: SiteConfig = {
   heroBadge: "Coffee · Choco · Milktea · Ice Cream",
@@ -73,31 +82,57 @@ export const defaultSiteConfig: SiteConfig = {
       id: "main",
       name: "Uncle Brew Main Branch",
       detail: "Flagship cafe and community hub",
+      address: "Cebu City, Cebu, Philippines",
       status: "Open",
     },
     {
       id: "minglanilla",
       name: "Uncle Brew Minglanilla",
       detail: "Now open in south Cebu",
+      address: "Minglanilla, Cebu, Philippines",
       status: "Open",
     },
     {
       id: "compostela",
       name: "Uncle Brew Compostela",
       detail: "New branch coming soon",
+      address: "Compostela, Cebu, Philippines",
       status: "Coming Soon",
     },
   ],
-  merchTitle: "Uncle Brew Merch",
-  merchDescription:
-    "Uncle Brew gear is coming soon: tumblers, shirts, and accessories. Join the list and we will notify you when drops go live.",
-  merchBadge: "Coming Soon",
-  merchItems: [
-    { id: "beans", name: "Coffee Beans", detail: "", status: "Coming Soon", imageUrl: "" },
-    { id: "tumblers", name: "Tumblers", detail: "", status: "Coming Soon", imageUrl: "" },
-    { id: "shirts", name: "Shirts", detail: "", status: "Coming Soon", imageUrl: "" },
-    { id: "accessories", name: "Accessories", detail: "", status: "Coming Soon", imageUrl: "" },
-    { id: "gift", name: "Gift Sets", detail: "", status: "Coming Soon", imageUrl: "" },
+  menuTitle: "Our Menu",
+  menuDescription:
+    "Coffee, choco, milktea, and ice cream. Walk in or order on Grab and foodpanda. Prices may vary by branch.",
+  menuBadge: "4 menu types",
+  menuItems: [
+    {
+      id: "coffee",
+      name: "Coffee",
+      detail: "Spanish Latte, Americano, Matcha Latte & more",
+      status: "Available",
+      imageUrl: "",
+    },
+    {
+      id: "choco",
+      name: "Choco",
+      detail: "Hot Choco, Iced Choco, Caramel Macchiato",
+      status: "Available",
+      imageUrl: "",
+    },
+    {
+      id: "milktea",
+      name: "Milktea",
+      detail: "Pearl Milktea, Panda Milktea & more",
+      status: "Available",
+      imageUrl: "",
+    },
+    {
+      id: "ice-cream",
+      name: "Ice Cream",
+      detail: "Seasonal scoops and floats",
+      status: "Available",
+      imageUrl: "",
+    },
   ],
   faqs: [
     {
@@ -132,9 +167,9 @@ export const defaultSiteConfig: SiteConfig = {
     },
     {
       id: "faq-6",
-      question: "Does Uncle Brew sell beans and merch?",
+      question: "What is on the Uncle Brew menu?",
       answer:
-        "Uncle Brew beans, tumblers, and merch are coming soon. Join the newsletter to get notified when drops go live.",
+        "Coffee, choco, milktea, and ice cream. See our menu section on the homepage or order on Grab and foodpanda.",
     },
   ],
   blogPosts: [
@@ -208,11 +243,14 @@ export function statusBadgeClass(status: BranchStatus): string {
   return "bg-white/10 text-stone-500";
 }
 
-export function merchStatusBadgeClass(status: MerchStatus): string {
-  if (status === "Available") return "bg-emerald-500/15 text-emerald-400 border-emerald-500/20";
-  if (status === "Sold Out") return "bg-white/10 text-stone-500 border-stone-200";
+export function menuStatusBadgeClass(status: MenuStatus): string {
+  if (status === "Available") return "bg-emerald-500/15 text-emerald-700 border-emerald-500/20";
+  if (status === "Sold Out") return "bg-stone-100 text-stone-600 border-stone-200";
   return "bg-[#f59e0b]/10 text-[#f59e0b] border-[#f59e0b]/20";
 }
+
+/** @deprecated Use menuStatusBadgeClass */
+export const merchStatusBadgeClass = menuStatusBadgeClass;
 
 /** Fill {branchesCount}, {menuLabel}, {hoursLabel}, {phoneDisplay}, {customersCount}, {followersCount} */
 export function fillSiteTemplate(template: string, config: SiteConfig): string {
@@ -239,6 +277,10 @@ export function normalizeSiteConfig(input: unknown): SiteConfig {
     courtsBlurb?: string;
     courtRate?: string;
     playersCount?: string;
+    merchTitle?: string;
+    merchDescription?: string;
+    merchBadge?: string;
+    merchItems?: MenuItem[];
   };
   const locations = Array.isArray(raw.locations)
     ? raw.locations
@@ -251,29 +293,36 @@ export function normalizeSiteConfig(input: unknown): SiteConfig {
             id: item.id?.trim() || `loc-${index + 1}`,
             name: item.name?.trim() || `Location ${index + 1}`,
             detail: item.detail?.trim() || "",
+            address: item.address?.trim() || "",
             status,
           };
         })
         .filter((loc) => loc.name)
     : defaultSiteConfig.locations;
 
-  const merchItems = Array.isArray(raw.merchItems)
-    ? raw.merchItems
+  const rawMenuItems = Array.isArray(raw.menuItems)
+    ? raw.menuItems
+    : Array.isArray(raw.merchItems)
+      ? raw.merchItems
+      : null;
+
+  const menuItems = rawMenuItems
+    ? rawMenuItems
         .map((item, index) => {
-          const merch = item as Partial<MerchItem>;
-          const status = MERCH_STATUSES.includes(merch.status as MerchStatus)
-            ? (merch.status as MerchStatus)
+          const menu = item as Partial<MenuItem>;
+          const status = MENU_STATUSES.includes(menu.status as MenuStatus)
+            ? (menu.status as MenuStatus)
             : "Coming Soon";
           return {
-            id: merch.id?.trim() || `merch-${index + 1}`,
-            name: merch.name?.trim() || `Item ${index + 1}`,
-            detail: merch.detail?.trim() || "",
+            id: menu.id?.trim() || `menu-${index + 1}`,
+            name: menu.name?.trim() || `Item ${index + 1}`,
+            detail: menu.detail?.trim() || "",
             status,
-            imageUrl: typeof merch.imageUrl === "string" ? merch.imageUrl.trim() : "",
+            imageUrl: typeof menu.imageUrl === "string" ? menu.imageUrl.trim() : "",
           };
         })
         .filter((item) => item.name)
-    : defaultSiteConfig.merchItems;
+    : defaultSiteConfig.menuItems;
 
   const faqs = Array.isArray(raw.faqs)
     ? raw.faqs
@@ -330,10 +379,14 @@ export function normalizeSiteConfig(input: unknown): SiteConfig {
       raw.courtsBlurb?.trim() ||
       defaultSiteConfig.branchesBlurb,
     locations: locations.length ? locations : defaultSiteConfig.locations,
-    merchTitle: raw.merchTitle?.trim() || defaultSiteConfig.merchTitle,
-    merchDescription: raw.merchDescription?.trim() || defaultSiteConfig.merchDescription,
-    merchBadge: raw.merchBadge?.trim() || defaultSiteConfig.merchBadge,
-    merchItems: merchItems.length ? merchItems : defaultSiteConfig.merchItems,
+    menuTitle:
+      raw.menuTitle?.trim() || raw.merchTitle?.trim() || defaultSiteConfig.menuTitle,
+    menuDescription:
+      raw.menuDescription?.trim() ||
+      raw.merchDescription?.trim() ||
+      defaultSiteConfig.menuDescription,
+    menuBadge: raw.menuBadge?.trim() || raw.merchBadge?.trim() || defaultSiteConfig.menuBadge,
+    menuItems: menuItems.length ? menuItems : defaultSiteConfig.menuItems,
     faqs: faqs.length ? faqs : defaultSiteConfig.faqs,
     blogPosts: blogPosts.length ? blogPosts : defaultSiteConfig.blogPosts,
   };

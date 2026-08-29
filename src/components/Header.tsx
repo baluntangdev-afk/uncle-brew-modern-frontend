@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 const navLinks = [
   { label: "About", href: "/#about" },
   { label: "Locations", href: "/locations" },
-  { label: "Menu", href: "/#locations" },
+  { label: "Menu", href: "/#menu" },
   { label: "Order", href: "/#order" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },

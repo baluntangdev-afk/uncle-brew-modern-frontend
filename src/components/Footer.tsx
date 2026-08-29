@@ -32,7 +32,7 @@ export default function Footer() {
     { label: "Uncle Brew Minglanilla", href: "/locations/minglanilla" },
     { label: "Blog", href: "/blog" },
     { label: "Order", href: "/#order" },
-    { label: "Merch", href: "/#merch" },
+    { label: "Menu", href: "/#menu" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/#contact" },
   ];

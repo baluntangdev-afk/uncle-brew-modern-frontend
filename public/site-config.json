@@ -13,29 +13,56 @@
       "id": "main",
       "name": "Uncle Brew Main Branch",
       "detail": "Flagship cafe and community hub",
+      "address": "Cebu City, Cebu, Philippines",
       "status": "Open"
     },
     {
       "id": "minglanilla",
       "name": "Uncle Brew Minglanilla",
       "detail": "Now open in south Cebu",
+      "address": "Minglanilla, Cebu, Philippines",
       "status": "Open"
     },
     {
       "id": "compostela",
       "name": "Uncle Brew Compostela",
       "detail": "New branch coming soon",
+      "address": "Compostela, Cebu, Philippines",
       "status": "Coming Soon"
     }
   ],
-  "merchTitle": "Uncle Brew Merch",
-  "merchDescription": "Uncle Brew tumblers, shirts, and gift sets are coming soon. Join the list and we will notify you when drops go live.",
-  "merchBadge": "Coming Soon",
-  "merchItems": [
-    { "id": "tumblers", "name": "Tumblers", "detail": "", "status": "Coming Soon", "imageUrl": "" },
-    { "id": "shirts", "name": "Shirts", "detail": "", "status": "Coming Soon", "imageUrl": "" },
-    { "id": "gift", "name": "Gift Sets", "detail": "", "status": "Coming Soon", "imageUrl": "" },
-    { "id": "accessories", "name": "Accessories", "detail": "", "status": "Coming Soon", "imageUrl": "" }
+  "menuTitle": "Our Menu",
+  "menuDescription": "Coffee, choco, milktea, and ice cream. Walk in or order on Grab and foodpanda. Prices may vary by branch.",
+  "menuBadge": "4 menu types",
+  "menuItems": [
+    {
+      "id": "coffee",
+      "name": "Coffee",
+      "detail": "Spanish Latte, Americano, Matcha Latte & more",
+      "status": "Available",
+      "imageUrl": ""
+    },
+    {
+      "id": "choco",
+      "name": "Choco",
+      "detail": "Hot Choco, Iced Choco, Caramel Macchiato",
+      "status": "Available",
+      "imageUrl": ""
+    },
+    {
+      "id": "milktea",
+      "name": "Milktea",
+      "detail": "Pearl Milktea, Panda Milktea & more",
+      "status": "Available",
+      "imageUrl": ""
+    },
+    {
+      "id": "ice-cream",
+      "name": "Ice Cream",
+      "detail": "Seasonal scoops and floats",
+      "status": "Available",
+      "imageUrl": ""
+    }
   ],
   "faqs": [
     {
@@ -65,8 +92,8 @@
     },
     {
       "id": "faq-6",
-      "question": "Does Uncle Brew sell merch?",
-      "answer": "Uncle Brew tumblers and merch are coming soon. Join the newsletter to get notified when drops go live."
+      "question": "What is on the Uncle Brew menu?",
+      "answer": "Coffee, choco, milktea, and ice cream. See our menu section on the homepage or order on Grab and foodpanda."
     }
   ],
   "blogPosts": [
